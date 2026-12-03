@@ -2,6 +2,7 @@
 <link rel="stylesheet" href="Look.css">
 <html>
 	<head>
+	<meta charset="UTF-8">
 	</head>
 <div style="position:fixed;top: 0;left:0;background-color: var(--c1);color:var(--c1); width:100%; margin:0;
 	    padding:0;">
@@ -75,9 +76,31 @@ for (let y = 0; y < 040; y++){
 </table>
 </div>
 
-<h1>A List of Some of My Projects</h1>
+
+<script>window.TOC = true;</script>
+<h1>Some Soft Stuff I've made</h1>
 
 
+
+<h2>Files</h2>
+	<h3
+		><a href="https://github.com/Madlumi/treedirdrop">TreeDirDrop</a>
+		<small>AI disclosure: entirely vibed</small>
+	</h3>
+	<p>winDirStat-like that also acts as a file drop target</p>
+
+
+
+<hr style="color:var(--c1);"">
+
+<h2>Art</h2>
+	<h3
+		><a href="https://github.com/Madlumi/kritaAddons">Krita addons</a>
+		<small>AI disclosure: entirely vibed</small>
+	</h3>
+	<p>Addons to make krita feel more like home.</p>
+
+<hr style="color:var(--c1);"">
 <h2>Tools</h2>
 	<h3><a href="https://github.com/Madlumi/TTS-Text-Parser">TTS text Parser</a></h3>
 	<p>Breaks up text into smaller strings to improve the responsiveness of my text to speech setup.</p>
@@ -90,6 +113,46 @@ for (let y = 0; y < 040; y++){
 <br>
 <br>
 
+<script>
+if (window.TOC) {
+    const main = document.querySelector(".main-box");
+    const headings = main.querySelectorAll("h1,h2,h3,h4,h5,h6");
+    const toc = document.createElement("nav");
+
+    toc.className = "toc";
+    toc.innerHTML = `
+<button type="button" aria-expanded="false" ><b>TOC ▾</b></button>
+        <div class="toc-links" style="color:var(--c1)"><b>Contents</b></div>
+    `;
+
+    const btn = toc.querySelector("button");
+    const links = toc.querySelector(".toc-links");
+
+    function setOpen(open) {
+        toc.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open);
+    }
+
+    btn.onclick = () => setOpen(!toc.classList.contains("open"));
+
+    headings.forEach((h, i) => {
+        if (!h.id) h.id = "section-" + i;
+
+        const title = h.cloneNode(true);
+        title.querySelectorAll("small").forEach(s => s.remove());
+
+        const a = document.createElement("a");
+        a.href = "#" + h.id;
+        a.textContent = title.textContent.trim();
+        a.style.paddingLeft = (Number(h.tagName[1])-1)*0.8 + "em";
+        a.onclick = () => setOpen(false);
+        links.appendChild(a);
+    });
+
+    if (headings.length > 1)
+        main.before(toc);
+}
+</script>
 </div>
 
 <footer style="background-color:var(--c1); padding:0;">
